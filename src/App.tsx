@@ -19,7 +19,9 @@ const frameMid = "/frame_mid.jpg";
 const frameBottom = "/frame_bottom.jpg";
 const scrollCard = "/bg_scroll.jpg";
 const backgroundMusic = "/ama_anjana_flute.mp3";
-const googleScriptUrl = import.meta.env.VITE_GOOGLE_SCRIPT_URL?.trim() || "";
+/** Apps Script web app (code.gs) that saves RSVPs + wishes to the Google Sheet. */
+const googleScriptUrl =
+  "https://script.google.com/macros/s/AKfycby8mSpWpQUG6EuRFFH4ifVJ-TayvjxDDEPeaMTS9HUEthcALIgisBy_YJ9kbWWqpbsh/exec";
 
 /** iOS / Android block unmuted autoplay; iPadOS may report as MacIntel. */
 function isLikelyMobileOrTablet() {
@@ -525,15 +527,21 @@ export default function WeddingInvitation() {
   // --- Personalization Logic ---
   const [guestName, setGuestName] = useState<string | null>(null);
 
-  useEffect(() => {
-    setGuestName(readGuestFromLocation());
-  }, []);
-  // -----------------------------
-
   const [wishForm, setWishForm] = useState({
     name: "",
     message: "",
   });
+
+  useEffect(() => {
+    const invited = readGuestFromLocation();
+    setGuestName(invited);
+    // Pre-fill the Name fields with the name from the admin-generated link (guest can still edit).
+    if (invited) {
+      setRsvpForm((prev) => (prev.name ? prev : { ...prev, name: invited }));
+      setWishForm((prev) => (prev.name ? prev : { ...prev, name: invited }));
+    }
+  }, []);
+  // -----------------------------
 
   const [rsvpStatus, setRsvpStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [wishStatus, setWishStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
@@ -626,23 +634,28 @@ export default function WeddingInvitation() {
   }, [isOpened]);
 
   const submitToGoogleSheet = async (payload: Record<string, string>) => {
-    if (!googleScriptUrl) {
-      throw new Error("Missing VITE_GOOGLE_SCRIPT_URL");
+    // Who the personal link was made for (e.g. "Mr. & Mrs. Perera"), saved alongside the response.
+    const body = new URLSearchParams({ ...payload, invitedAs: guestName ?? "" });
+
+    let response: Response;
+    try {
+      // URLSearchParams body = a "simple" CORS request, so Apps Script's JSON reply is readable.
+      response = await fetch(googleScriptUrl, { method: "POST", body });
+    } catch (err) {
+      // Network/CORS hiccup after the request may already have been delivered: don't resend
+      // (that would duplicate the row). Treat as sent, matching the previous behaviour.
+      console.warn("Could not read RSVP service reply; assuming delivered.", err);
+      return;
     }
 
+    let result: { ok?: boolean; message?: string } = {};
     try {
-      await fetch(googleScriptUrl, {
-        method: "POST",
-        mode: "no-cors",
-        body: new URLSearchParams(payload),
-        headers: {
-          "Content-Type": "application/x-www-form-urlencoded",
-        },
-      });
-      // With no-cors, we can't check response.ok, so we assume success if no promise rejection
-    } catch (err) {
-      console.error("Submission error:", err);
-      throw err;
+      result = await response.json();
+    } catch {
+      throw new Error(`Unexpected reply from RSVP service (HTTP ${response.status})`);
+    }
+    if (!response.ok || !result.ok) {
+      throw new Error(result.message || `RSVP service error (HTTP ${response.status})`);
     }
   };
 
@@ -663,10 +676,9 @@ export default function WeddingInvitation() {
         place: rsvpForm.place.trim(),
         attending: rsvpForm.attending,
         guests: rsvpForm.attending === "yes" ? rsvpForm.guests : "0",
-        dietaryNotes: "",
       });
       setRsvpStatus("success");
-      setRsvpForm({ name: "", place: "", attending: "yes", guests: "1" });
+      setRsvpForm({ name: guestName ?? "", place: "", attending: "yes", guests: "1" });
     } catch {
       setRsvpStatus("error");
     }
@@ -689,7 +701,7 @@ export default function WeddingInvitation() {
         message: wishForm.message.trim(),
       });
       setWishStatus("success");
-      setWishForm({ name: "", message: "" });
+      setWishForm({ name: guestName ?? "", message: "" });
     } catch {
       setWishStatus("error");
     }
