@@ -64,13 +64,13 @@ export default function AdminPage() {
         <section className="space-y-5 rounded-2xl border border-[#e3d5b3] bg-white/80 p-6 shadow-sm">
           <div>
             <label className={labelClass} htmlFor="base-url">Website link</label>
-            <input id="base-url" className={fieldClass} value={baseUrl} onChange={(e) => setBaseUrl(e.target.value)} />
+            <input id="base-url" className={fieldClass} value={baseUrl} onChange={(e) => { setBaseUrl(e.target.value); setGenerated(null); }} />
           </div>
 
           <div className="grid gap-4 sm:grid-cols-[10rem_1fr]">
             <div>
               <label className={labelClass} htmlFor="prefix">Select prefix</label>
-              <select id="prefix" className={fieldClass} value={prefix} onChange={(e) => setPrefix(e.target.value as Prefix)}>
+              <select id="prefix" className={fieldClass} value={prefix} onChange={(e) => { setPrefix(e.target.value as Prefix); setGenerated(null); }}>
                 {PREFIXES.map((p) => (
                   <option key={p} value={p}>{p}</option>
                 ))}
@@ -83,7 +83,7 @@ export default function AdminPage() {
                 className={fieldClass}
                 placeholder="e.g. Sanjaya"
                 value={guestName}
-                onChange={(e) => setGuestName(e.target.value)}
+                onChange={(e) => { setGuestName(e.target.value); setGenerated(null); }}
                 onKeyDown={(e) => e.key === "Enter" && generate()}
               />
             </div>
