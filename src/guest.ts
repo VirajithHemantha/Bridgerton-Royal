@@ -1,7 +1,7 @@
 /** Shared wedding + guest personalisation logic (used by the invitation and /admin). */
 
-export const BRIDE_NAME = "Udani";
-export const GROOM_NAME = "Thenuka";
+export const BRIDE_NAME = "Udara";
+export const GROOM_NAME = "Tharindu";
 
 export const PREFIXES = ["Mr.", "Mrs.", "Miss", "Mr. & Mrs.", "Family", "Dear"] as const;
 export type Prefix = (typeof PREFIXES)[number];

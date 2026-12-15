@@ -1,5 +1,5 @@
 /**
- * Udani & Thenuka — RSVP + Wishes → Google Sheets
+ * Udara & Tharindu — RSVP + Wishes → Google Sheets
  *
  * Spreadsheet:
  * https://docs.google.com/spreadsheets/d/1tZMHUEI6u0S3iIAMLXV8mOxEH75uNyY01Lx0a1pw-gk/edit
@@ -48,7 +48,7 @@ function doPost(e) {
 function doGet(e) {
   // Visiting the /exec URL in a browser shows this — handy to confirm the deployment works.
   if (!e || !e.parameter || !e.parameter.action) {
-    return jsonResponse_({ ok: true, message: "Udani & Thenuka RSVP service is running" });
+    return jsonResponse_({ ok: true, message: "Udara & Tharindu RSVP service is running" });
   }
   return handleRequest_(e);
 }

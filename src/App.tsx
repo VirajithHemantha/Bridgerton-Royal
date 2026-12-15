@@ -6,18 +6,17 @@ import { readGuestFromLocation } from "./guest";
 
 /**
  * Premium Sri Lankan Wedding Invitation Theme
- * Names: Udani & Thenuka
+ * Names: Udara & Tharindu
  * Background: Cream/Sand
  * Accents: Green/Brown
  */
 
-const gateBackground = encodeURI("/Elegant Sage and Gold Wedding Arch.png");
+const gateBackground = "/gate_archway.jpg";
 const logoImage = "/WhatsApp_Image_2026-11-09_at_06.44.05-removebg-preview.png";
-const heroBackground = "/download.jpg";
-const frameTop = "/frame_top.jpg";
-const frameMid = "/frame_mid.jpg";
-const frameBottom = "/frame_bottom.jpg";
-const scrollCard = "/bg_scroll.jpg";
+const heroBackground = "/hero_garden.jpg";
+const countdownFrame = "/countdown_frame.jpg";
+const invitationCard = "/card_rococo.jpg";
+const venueScroll = "/venue_scroll.webp";
 const backgroundMusic = "/ama_anjana_flute.mp3";
 /** Apps Script web app (code.gs) that saves RSVPs + wishes to the Google Sheet. */
 const googleScriptUrl =
@@ -123,7 +122,7 @@ function CountdownTimer() {
     triggerOnce: true,
   });
 
-  const targetDate = useMemo(() => new Date("February 4, 2027 10:30:00").getTime(), []);
+  const targetDate = useMemo(() => new Date("July 7, 2027 10:30:00").getTime(), []);
 
   const getTimeLeft = (): { days: number; hours: number; minutes: number; seconds: number } => {
     const now = new Date().getTime();
@@ -157,170 +156,64 @@ function CountdownTimer() {
     { label: 'Seconds', value: timeLeft.seconds },
   ];
 
-  const floatingHearts = useMemo(() => Array.from({ length: 12 }).map((_, i) => ({
-    id: i,
-    left: `${Math.random() * 100}%`,
-    top: `${Math.random() * 100}%`,
-    size: 8 + Math.random() * 14,
-    delay: Math.random() * 5,
-    duration: 8 + Math.random() * 8,
-  })), []);
+  // Positions of the four gold boxes in the artwork (percent of image size)
+  const boxes = [
+    { left: "11.4%", top: "42.4%" },
+    { left: "51.2%", top: "42.4%" },
+    { left: "11.4%", top: "62.7%" },
+    { left: "51.2%", top: "62.7%" },
+  ];
 
   return (
     <section
       ref={ref}
-      className="relative py-24 md:py-36 bg-gradient-to-br from-[#43573a] via-[#5f7553] to-[#43573a] flex flex-col items-center overflow-hidden z-20"
+      className="relative z-20 flex w-full items-center justify-center overflow-hidden bg-[#f3e2da] max-sm:min-h-[100dvh] sm:py-16 md:py-24"
     >
-      {/* Texture & Glow Layer */}
-      <div className="absolute inset-0 opacity-[0.15] bg-[url('https://www.transparenttextures.com/patterns/natural-paper.png')] pointer-events-none z-0" />
-      <div className="absolute top-0 left-0 w-full h-full bg-[radial-gradient(circle_at_50%_50%,rgba(184,147,63,0.1),transparent_70%)] pointer-events-none z-0" />
+      {/* Baroque countdown frame, shown whole */}
+      <div className="@container relative aspect-[941/1672] w-full sm:max-w-[520px] sm:shadow-[0_30px_70px_-20px_rgba(142,95,92,0.35)]">
+        <img src={countdownFrame} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" aria-hidden />
 
-      {/* Floating Ornaments */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        {floatingHearts.map((heart) => (
-          <motion.div
-            key={heart.id}
-            className="absolute text-[#b8933f]/20"
-            style={{ left: heart.left, top: heart.top }}
-            animate={{
-              y: [0, -90, 0],
-              x: [0, Math.random() * 30 - 15, 0],
-              rotate: [0, Math.random() * 360, 0],
-              opacity: [0, 0.45, 0],
-              scale: [0.5, 1.2, 0.5]
-            }}
-            transition={{
-              duration: heart.duration,
-              delay: heart.delay,
-              repeat: Infinity,
-              ease: 'easeInOut',
-            }}
-          >
-            <Heart size={heart.size} fill="currentColor" />
-          </motion.div>
-        ))}
-      </div>
-
-      <div className="w-full max-w-6xl px-6 flex flex-col items-center text-center relative z-10">
+        {/* Heading in the open area under the cameo */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.9, type: "spring", stiffness: 100 }}
-          className="mx-auto mb-16 max-w-4xl text-center md:mb-20"
-        >
-          <motion.div
-            whileHover={{ scale: 1.04 }}
-            className="mb-7 inline-flex items-center gap-2 rounded-full border border-[#b8933f]/45 bg-black/30 px-5 py-2.5 shadow-[0_10px_30px_rgba(0,0,0,0.2)] backdrop-blur-md"
-          >
-            <Sparkles className="h-4 w-4 text-[#b8933f]" />
-            <span className="text-xs font-bold uppercase tracking-[0.24em] text-[#f7e7ce] sm:text-sm">
-              The Big Day Approaches
-            </span>
-            <Sparkles className="h-4 w-4 text-[#b8933f]" />
-          </motion.div>
-
-          <h2 className="font-alex text-6xl md:text-[8rem] leading-tight text-white drop-shadow-xl">
-            Counting Down to <span className="relative inline-block text-shimmer">
-              Forever
-              <motion.svg className="absolute -bottom-2 md:-bottom-4 left-0 w-full"
-                viewBox="0 0 100 20" preserveAspectRatio="none"
-                initial={{ pathLength: 0, opacity: 0 }}
-                animate={inView ? { pathLength: 1, opacity: 1 } : {}}
-                transition={{ duration: 1.5, delay: 0.5, ease: "easeInOut" }}
-              >
-                <motion.path
-                  d="M0 10 Q 25 20, 50 10 T 100 10"
-                  fill="none"
-                  stroke="#b8933f"
-                  strokeWidth="4"
-                  strokeLinecap="round"
-                />
-              </motion.svg>
-            </span>
-          </h2>
-
-          <p className="mx-auto mt-10 max-w-2xl text-[#f7e7ce]/80 font-montserrat tracking-[0.3em] text-[10px] md:text-xs uppercase font-bold">
-            Every second brings us closer to our blessed wedding day. We cannot wait to celebrate this grace-filled moment with you.
-          </p>
-        </motion.div>
-
-        <div className="w-full rounded-[2.5rem] border border-[#b8933f]/30 bg-black/20 p-4 shadow-[0_30px_90px_rgba(0,0,0,0.5)] backdrop-blur-2xl sm:p-6 md:p-8">
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-8">
-            {countdownItems.map((item, index) => (
-              <motion.div
-                key={item.label}
-                initial={{ opacity: 0, y: 40, scale: 0.95 }}
-                animate={inView ? { opacity: 1, y: 0, scale: 1 } : {}}
-                transition={{
-                  duration: 0.7,
-                  delay: 0.15 + index * 0.1,
-                  type: "spring",
-                  bounce: 0.35
-                }}
-                whileHover={{ y: -10, scale: 1.05 }}
-                className="group relative"
-              >
-                <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/5 p-6 shadow-[0_15px_35px_rgba(0,0,0,0.3)] transition-all duration-300 group-hover:border-[#b8933f]/40 group-hover:bg-white/10 md:p-8">
-                  <div className="absolute inset-0 opacity-[0.1]"
-                    style={{
-                      backgroundImage:
-                        'linear-gradient(rgba(184,147,63,0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(184,147,63,0.3) 1px, transparent 1px)',
-                      backgroundSize: '24px 24px',
-                    }}
-                  />
-
-                  <div className="absolute -right-6 -top-6 h-20 w-20 rounded-full border border-[#b8933f]/20" />
-                  <div className="absolute -left-6 -bottom-6 h-16 w-16 rounded-full border border-[#b8933f]/10" />
-
-                  <div className="relative z-10 flex flex-col items-center justify-center text-center">
-                    <div className="relative flex h-[64px] w-full items-center justify-center overflow-hidden sm:h-[78px] md:h-[96px]">
-                      <AnimatePresence mode="popLayout">
-                        <motion.span
-                          key={item.value}
-                          initial={{ y: 40, opacity: 0, scale: 0.65 }}
-                          animate={{ y: 0, opacity: 1, scale: 1 }}
-                          exit={{ y: -40, opacity: 0, scale: 0.65 }}
-                          transition={{
-                            type: "spring",
-                            stiffness: 370,
-                            damping: 24,
-                            mass: 1
-                          }}
-                          className="absolute font-serif text-5xl font-semibold text-[#f7e7ce] drop-shadow-[0_2px_8px_rgba(0,0,0,0.4)] sm:text-6xl md:text-7xl"
-                        >
-                          {String(item.value).padStart(2, '0')}
-                        </motion.span>
-                      </AnimatePresence>
-                    </div>
-
-                    <div className="mt-3 rounded-full border border-[#b8933f]/40 bg-black/40 px-3 py-1.5 shadow-sm md:mt-5">
-                      <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#b8933f] md:text-xs">
-                        {item.label}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-
-        <motion.div
-          className="mt-14 flex justify-center"
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 1, delay: 0.8 }}
+          transition={{ duration: 1 }}
+          className="absolute inset-x-[16%] top-[15%] flex h-[24%] flex-col items-center justify-center text-center"
         >
-          <div className="flex items-center gap-3 text-[#b8933f]">
-            <Stars size={14} className="animate-pulse" />
-            <Heart size={15} className="animate-bounce" fill="currentColor" />
-            <span className="font-serif italic text-lg text-[#f7e7ce]/80 sm:text-2xl">
-              Can't wait to see you there!
-            </span>
-            <Heart size={15} className="animate-bounce" fill="currentColor" style={{ animationDelay: '200ms' }} />
-            <Stars size={14} className="animate-pulse" />
-          </div>
+          <p className="font-cinzel text-[2.8cqw] font-bold tracking-[0.4em] text-[#a8823a]">THE BIG DAY APPROACHES</p>
+          <h2 className="mt-[2cqw] font-couple text-[11cqw] leading-[1.2] text-[#8e5f5c] [text-shadow:0_2px_6px_rgba(142,95,92,0.15)]">
+            Counting Down
+          </h2>
+          <p className="mt-[1cqw] font-serif text-[4.2cqw] italic text-[#5e4a47]">to Wednesday, 07 July 2027</p>
         </motion.div>
+
+        {/* Values inside the four gold boxes */}
+        {countdownItems.map((item, i) => (
+          <motion.div
+            key={item.label}
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={inView ? { opacity: 1, scale: 1 } : {}}
+            transition={{ duration: 0.8, delay: 0.3 + i * 0.12 }}
+            className="absolute flex h-[19.3%] w-[37.4%] flex-col items-center justify-center"
+            style={boxes[i]}
+          >
+            <div className="relative flex h-[16cqw] w-full items-center justify-center overflow-hidden">
+              <AnimatePresence mode="popLayout">
+                <motion.span
+                  key={item.value}
+                  initial={{ y: "60%", opacity: 0 }}
+                  animate={{ y: 0, opacity: 1 }}
+                  exit={{ y: "-60%", opacity: 0 }}
+                  transition={{ type: "spring", stiffness: 260, damping: 24 }}
+                  className="absolute font-serif text-[14cqw] font-semibold leading-none text-[#8e5f5c] tabular-nums"
+                >
+                  {String(item.value).padStart(2, "0")}
+                </motion.span>
+              </AnimatePresence>
+            </div>
+            <p className="mt-[1cqw] font-cinzel text-[3cqw] font-bold uppercase tracking-[0.3em] text-[#a8823a]">{item.label}</p>
+          </motion.div>
+        ))}
       </div>
     </section>
   );
@@ -762,7 +655,7 @@ export default function WeddingInvitation() {
                 <div className="absolute inset-x-[20%] top-[30%] bottom-[22%] z-10 flex flex-col items-center justify-center gap-[6%] text-center">
                   <motion.img
                     src={logoImage}
-                    alt="Udani & Thenuka monogram"
+                    alt="Udara & Tharindu monogram"
                     initial={{ opacity: 0, scale: 0.92 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ delay: 0.5, duration: 1.4, ease: "easeOut" }}
@@ -813,7 +706,7 @@ export default function WeddingInvitation() {
               }}
               className="absolute inset-0 w-full h-full object-cover"
             >
-              <source src="/invitation_intro.mp4" type="video/mp4" />
+              <source src="/Warming_colored_video_quality_96e8c17f.mp4" type="video/mp4" />
             </video>
 
             <div className="absolute inset-0 z-10 bg-black/5" />
@@ -867,64 +760,71 @@ export default function WeddingInvitation() {
               </div>
             </motion.button>
 
-            <section className="relative z-10 flex min-h-[100dvh] w-full items-center justify-center overflow-hidden bg-[#efe6d2]">
-              {/* Blurred fill on screens wider/taller than the artwork */}
-              <div
-                className="pointer-events-none absolute inset-0 scale-110 bg-cover bg-center opacity-60 blur-2xl"
-                style={{ backgroundImage: `url("${heroBackground}")` }}
-              />
+            <section className="relative z-10 flex h-[100dvh] min-h-[560px] w-full items-center justify-center overflow-hidden bg-[#eef0f4]">
+              {/* Artwork fills the whole hero */}
+              <img src={heroBackground} alt="" className="absolute inset-0 h-full w-full object-cover object-center" />
 
-              {/* Artwork shown whole, untouched; text sits in its plain upper area */}
+              {/* Text box sized like the artwork at screen height, so text lines up with the parchment arch */}
               <div
-                className="@container relative aspect-[675/1200] overflow-hidden shadow-[0_0_70px_rgba(120,100,60,0.22)]"
-                style={{ width: "min(100vw, calc(100dvh * 675 / 1200))" }}
+                className="@container relative h-full shrink-0 aspect-[941/1672]"
+                style={{ maxWidth: "none" }}
               >
-                <img src={heroBackground} alt="" className="absolute inset-0 h-full w-full object-cover" />
-
                 <motion.div
                   initial="hidden"
                   animate="show"
-                  variants={{ hidden: {}, show: { transition: { staggerChildren: 0.18, delayChildren: 0.2 } } }}
-                  className="absolute inset-x-[7%] top-[8%] flex flex-col items-center text-center"
+                  variants={{ hidden: {}, show: { transition: { staggerChildren: 0.16, delayChildren: 0.2 } } }}
+                  className="@container absolute inset-x-[max(10%,calc(50%-50vw+6vw))] top-[17%] flex flex-col items-center text-center"
                 >
                   {[
-                    <p key="reader" className="font-script text-[8.2cqw] leading-[1.1] text-[#8f6f2c]">
+                    <p key="reader" className="font-couple text-[8.4cqw] leading-[1.2] text-[#a8823a] [text-shadow:0_1px_0_rgba(255,250,235,0.9)]">
                       Dearest Gentle Reader,
                     </p>,
 
-                    <div key="rule1" className="mt-[1.5cqw] flex items-center gap-[2cqw] text-[#b8933f]">
-                      <span className="h-px w-[14cqw] bg-gradient-to-r from-transparent to-[#b8933f]" />
-                      <span className="text-[2.4cqw]">❦</span>
-                      <span className="h-px w-[14cqw] bg-gradient-to-l from-transparent to-[#b8933f]" />
+                    <div key="rule1" className="mt-[0.5cqw] flex items-center gap-[1.5cqw] text-[#b8933f]">
+                      <span className="h-px w-[16cqw] bg-gradient-to-r from-transparent to-[#b8933f]" />
+                      <span className="text-[2.6cqw] leading-none">❦</span>
+                      <span className="h-px w-[16cqw] bg-gradient-to-l from-transparent to-[#b8933f]" />
                     </div>,
 
-                    <p key="intro" className="mt-[2cqw] font-serif text-[4.3cqw] italic leading-snug tracking-[0.02em] text-[#4f5d46]">
+                    <p key="intro" className="mt-[3cqw] font-serif text-[4.4cqw] italic leading-snug text-[#2f3340]">
                       With great joy, we announce the wedding of
                     </p>,
 
-                    <h1 key="names" className="mt-[1.5cqw] whitespace-nowrap font-script text-[12.5cqw] leading-[1.15] text-[#a07c34] [text-shadow:0_1px_0_rgba(255,250,235,0.9),0_3px_8px_rgba(160,124,52,0.18)]">
-                      Udani <span className="font-serif text-[7cqw] italic text-[#6b7d5c]">&amp;</span> Thenuka
+                    <h1 key="names" className="mt-[1cqw] whitespace-nowrap font-couple text-[11cqw] leading-[1.25] text-[#a8823a] [text-shadow:0_1px_0_rgba(255,250,235,0.9),0_3px_10px_rgba(168,130,58,0.25)]">
+                      Udara <span className="text-[8cqw]">&amp;</span> Tharindu
                     </h1>,
 
-                    <p key="day" className="mt-[2.5cqw] font-cinzel text-[3.2cqw] font-bold tracking-[0.5em] text-[#3f4a38]">
-                      THURSDAY
-                    </p>,
-
-                    <div key="date" className="mt-[1.5cqw] grid w-[78cqw] grid-cols-[1fr_auto_1fr] items-center gap-[3cqw]">
-                      <span className="border-y border-[#b8933f]/70 py-[1cqw] font-cinzel text-[3.1cqw] font-bold tracking-[0.18em] text-[#3f4a38]">FEBRUARY</span>
-                      <span className="font-serif text-[11cqw] font-light leading-none text-[#a07c34]">04</span>
-                      <span className="border-y border-[#b8933f]/70 py-[1cqw] font-cinzel text-[3.1cqw] font-bold tracking-[0.18em] text-[#3f4a38]">2027</span>
+                    <div key="rule2" className="mt-[0.5cqw] flex items-center gap-[1.5cqw] text-[#b8933f]">
+                      <span className="h-px w-[10cqw] bg-gradient-to-r from-transparent to-[#b8933f]" />
+                      <span className="text-[2.4cqw] leading-none">✦</span>
+                      <span className="h-px w-[10cqw] bg-gradient-to-l from-transparent to-[#b8933f]" />
                     </div>,
 
-                    <p key="time" className="mt-[2.5cqw] font-serif text-[4.4cqw] font-semibold tracking-[0.03em] text-[#a07c34]">
+                    <p key="day" className="mt-[3cqw] font-cinzel text-[3.4cqw] font-bold tracking-[0.5em] text-[#2f3340]">
+                      WEDNESDAY
+                    </p>,
+
+                    <div key="date" className="mt-[2cqw] grid w-[76cqw] grid-cols-[1fr_auto_1fr] items-center">
+                      <span className="border-y border-[#b8933f] py-[1.2cqw] font-cinzel text-[3.4cqw] font-bold tracking-[0.18em] text-[#2f3340]">JULY</span>
+                      <span className="mx-[1.5cqw] rounded-[2cqw] border border-[#b8933f] px-[3cqw] py-[1cqw] font-serif text-[11cqw] leading-none text-[#a8823a] shadow-[inset_0_0_0_0.6cqw_rgba(255,250,240,0.9),inset_0_0_0_0.8cqw_rgba(184,147,63,0.6)]">07</span>
+                      <span className="border-y border-[#b8933f] py-[1.2cqw] font-cinzel text-[3.4cqw] font-bold tracking-[0.18em] text-[#2f3340]">2027</span>
+                    </div>,
+
+                    <p key="time" className="mt-[3.5cqw] font-cinzel text-[4cqw] font-bold text-[#a8823a]">
                       From 8.30 a.m to 4.00 p.m
                     </p>,
 
-                    <p key="poruwa" className="font-serif text-[3.4cqw] italic text-[#5b6651]">
-                      (Poruwa Ceremony @ 10.30 a.m)
+                    <p key="poruwa" className="mt-[0.5cqw] font-serif text-[3.6cqw] italic text-[#2f3340]">
+                      (Poruwa Ceremony at 10.30 a.m)
                     </p>,
 
-                    <p key="venue" className="mt-[2cqw] font-cinzel text-[3.2cqw] tracking-[0.28em] text-[#3f4a38]">
+                    <div key="rule3" className="mt-[2cqw] flex items-center gap-[1.5cqw] text-[#b8933f]">
+                      <span className="h-px w-[14cqw] bg-gradient-to-r from-transparent to-[#b8933f]" />
+                      <span className="text-[2.4cqw] leading-none">❦</span>
+                      <span className="h-px w-[14cqw] bg-gradient-to-l from-transparent to-[#b8933f]" />
+                    </div>,
+
+                    <p key="venue" className="mt-[2cqw] font-cinzel text-[3.6cqw] tracking-[0.22em] text-[#2f3340]">
                       THE BARN HOUSE <span className="text-[#b8933f]">·</span> PANADURA
                     </p>,
                   ].map((child) => (
@@ -940,55 +840,27 @@ export default function WeddingInvitation() {
               </div>
             </section>
 
-            <section className="relative z-10 flex w-full justify-center overflow-hidden bg-[#f6e9e3] sm:px-4 sm:py-16 md:py-24">
-              {/* Floral frame card: edge-to-edge, full screen height on phones; the middle band repeats to fit any height */}
+            <section className="relative z-10 flex w-full items-center justify-center overflow-hidden bg-[#f8ebe2] max-sm:min-h-[100dvh] sm:px-4 sm:py-16 md:py-24">
+              {/* Pink floral invitation card: full width on phones, shown whole (no cropping or stretching) */}
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-                className="@container relative w-full overflow-hidden max-sm:min-h-[max(100dvh,176vw)] sm:aspect-[682/1200] sm:max-w-[520px] sm:shadow-[0_30px_70px_-20px_rgba(142,95,92,0.35)]"
+                className="@container relative aspect-[999/1575] w-full overflow-hidden sm:max-w-[520px] sm:shadow-[0_30px_70px_-20px_rgba(142,95,92,0.35)]"
               >
-                <div className="absolute inset-0 flex flex-col" aria-hidden>
-                  <img src={frameTop} alt="" loading="lazy" className="block h-auto w-full shrink-0" />
-                  <div
-                    className="min-h-0 flex-1 bg-repeat-y"
-                    style={{ backgroundImage: `url("${frameMid}")`, backgroundSize: "100% auto" }}
-                  />
-                  <img src={frameBottom} alt="" loading="lazy" className="block h-auto w-full shrink-0" />
-                </div>
+                <img src={invitationCard} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" aria-hidden />
 
-                <div className="absolute inset-x-[15%] top-[22cqw] bottom-[20cqw] flex flex-col items-center justify-center text-center">
-                  <p className="font-cinzel text-[2.5cqw] font-bold tracking-[0.28em] text-[#a07c34]">
-                    TOGETHER WE REQUEST THE HONOUR OF YOUR PRESENCE
-                  </p>
-                  <p className="mt-[1.5cqw] font-serif text-[4cqw] italic text-[#7a5a57]">
-                    to celebrate the wedding of their children
-                  </p>
-
-                  {guestName && (
-                    <div className="mt-[4cqw]">
-                      <p className="font-serif text-[3.6cqw] italic text-[#7a5a57]">We cordially invite</p>
-                      <p className="my-[0.5cqw] break-words font-script text-[8.5cqw] leading-tight text-[#8e5f5c]">{guestName}</p>
-                      <p className="font-serif text-[3.6cqw] italic text-[#7a5a57]">to celebrate our special day with us.</p>
-                    </div>
-                  )}
-
-                  <div className="my-[4cqw] flex items-center gap-[2cqw] text-[#b8933f]">
-                    <span className="h-px w-[12cqw] bg-gradient-to-r from-transparent to-[#b8933f]" />
-                    <span className="text-[2.6cqw]">❦</span>
-                    <span className="h-px w-[12cqw] bg-gradient-to-l from-transparent to-[#b8933f]" />
-                  </div>
-
-                  <h3 className="font-script text-[14cqw] leading-none text-[#8e5f5c] [text-shadow:0_2px_6px_rgba(142,95,92,0.15)]">Udani</h3>
-                  <p className="mt-[1.5cqw] font-serif text-[3.4cqw] leading-snug text-[#5e4a47]">
+                <div className="absolute inset-x-[16%] top-[22%] bottom-[21%] flex flex-col items-center justify-center text-center">
+                  <h3 className="font-couple text-[12.5cqw] leading-[1.2] text-[#8e5f5c] [text-shadow:0_2px_6px_rgba(142,95,92,0.15)]">Udara</h3>
+                  <p className="mt-[1cqw] font-serif text-[3.3cqw] leading-snug text-[#5e4a47]">
                     Beloved daughter of<br />Mr. Sarath Pinnaduwa &amp; Mrs. Anoma Hettiarachchi
                   </p>
 
-                  <span className="my-[2.5cqw] font-serif text-[8cqw] italic leading-none text-[#b8933f]">&amp;</span>
+                  <span className="my-[2.5cqw] font-serif text-[7cqw] italic leading-none text-[#b8933f]">&amp;</span>
 
-                  <h3 className="font-script text-[14cqw] leading-none text-[#8e5f5c] [text-shadow:0_2px_6px_rgba(142,95,92,0.15)]">Thenuka</h3>
-                  <p className="mt-[1.5cqw] font-serif text-[3.4cqw] leading-snug text-[#5e4a47]">
+                  <h3 className="font-couple text-[12.5cqw] leading-[1.2] text-[#8e5f5c] [text-shadow:0_2px_6px_rgba(142,95,92,0.15)]">Tharindu</h3>
+                  <p className="mt-[1cqw] font-serif text-[3.3cqw] leading-snug text-[#5e4a47]">
                     Beloved son of<br />Mr. Sarath Wickramasinghe &amp; Mrs. Ramyalatha Ranasinghe
                   </p>
                 </div>
@@ -999,58 +871,80 @@ export default function WeddingInvitation() {
 
             <CountdownTimer />
 
-            <section className="relative py-24 md:py-36 bg-[#fbf4ee] overflow-hidden">
-              <div className="absolute inset-0 opacity-[0.03] bg-[url('https://www.transparenttextures.com/patterns/natural-paper.png')] pointer-events-none" />
+            <section className="relative overflow-hidden bg-[linear-gradient(180deg,#f8ece4_0%,#f3e2da_50%,#f8ece4_100%)] px-4 py-20 md:py-28">
+              {/* soft candle-light glow */}
+              <div className="pointer-events-none absolute left-1/2 top-0 h-[40rem] w-[40rem] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,248,236,0.9)_0%,transparent_65%)]" />
 
-              <div className="container mx-auto px-6 max-w-6xl relative z-10">
-                <div className="grid lg:grid-cols-2 gap-20 items-center">
-                  <motion.div
-                    initial={{ opacity: 0, x: -30 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    className="@container relative mx-auto aspect-[735/980] w-full max-w-[480px]"
-                  >
-                    {/* Parchment scroll; multiply blends its white surround into the page colour */}
-                    <img src={scrollCard} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-contain mix-blend-multiply" />
+              {/* Section heading */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 1 }}
+                className="relative z-10 mx-auto mb-10 text-center md:mb-14"
+              >
+                <p className="font-cinzel text-[11px] font-bold tracking-[0.5em] text-[#a8823a] md:text-xs">THE CELEBRATION</p>
+                <h2 className="mt-3 font-couple text-5xl leading-[1.25] text-[#8e5f5c] md:text-7xl">Where Our Story Continues</h2>
+                <div className="mt-4 flex items-center justify-center gap-3 text-[#b8933f]">
+                  <span className="h-px w-16 bg-gradient-to-r from-transparent to-[#b8933f]" />
+                  <span className="text-sm">❦</span>
+                  <span className="h-px w-16 bg-gradient-to-l from-transparent to-[#b8933f]" />
+                </div>
+              </motion.div>
 
-                    <div className="absolute inset-x-[17%] top-[21%] bottom-[24%] flex flex-col items-center justify-center text-center">
-                      <p className="font-cinzel text-[2.6cqw] font-bold tracking-[0.45em] text-[#a07c34]">THE VENUE</p>
-                      <h2 className="mt-[2cqw] font-cinzel text-[6.6cqw] font-bold leading-tight tracking-[0.08em] text-[#6e4a47]">
-                        The Barn House
-                      </h2>
-                      <p className="font-script text-[8cqw] leading-tight text-[#8e5f5c]">Panadura</p>
+              <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
+                {/* Floral parchment scroll with the venue details */}
+                <motion.div
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+                  className="@container relative mx-auto aspect-[1087/1447] w-full max-w-[500px] drop-shadow-[0_25px_35px_rgba(142,95,92,0.25)]"
+                >
+                  <img src={venueScroll} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-contain" aria-hidden />
 
-                      <div className="my-[3cqw] flex items-center gap-[2cqw] text-[#b8933f]">
-                        <span className="h-px w-[10cqw] bg-[#b8933f]/60" />
-                        <span className="text-[2.4cqw]">✦</span>
-                        <span className="h-px w-[10cqw] bg-[#b8933f]/60" />
-                      </div>
+                  <div className="absolute inset-x-[17%] top-[33%] bottom-[26%] flex flex-col items-center justify-center text-center">
+                    <p className="font-cinzel text-[2.6cqw] font-bold tracking-[0.45em] text-[#a8823a]">THE VENUE</p>
+                    <h3 className="mt-[1.5cqw] font-cinzel text-[6.2cqw] font-bold leading-tight tracking-[0.06em] text-[#5e3c3a]">
+                      The Barn House
+                    </h3>
+                    <p className="font-couple text-[8cqw] leading-[1.3] text-[#8e5f5c]">Panadura</p>
 
-                      <p className="font-cinzel text-[3cqw] font-bold tracking-[0.2em] text-[#5e4a47]">THURSDAY, 04 FEBRUARY 2027</p>
-                      <p className="mt-[1.5cqw] font-serif text-[4.2cqw] font-semibold text-[#a07c34]">From 8.30 a.m to 4.00 p.m</p>
-                      <p className="font-serif text-[3.4cqw] italic text-[#6b5a50]">(Poruwa Ceremony @ 10.30 a.m)</p>
-
-                      <button
-                        onClick={() =>
-                          window.open("https://www.google.com/maps/search/?api=1&query=The+Barn+House+Panadura", "_blank")
-                        }
-                        className="group mt-[4cqw] inline-flex items-center gap-[1.5cqw] rounded-full border border-[#b8933f] bg-[#8e5f5c] px-[5cqw] py-[2cqw] text-[2.6cqw] font-bold uppercase tracking-[0.25em] text-[#fbf1e6] shadow-md transition-colors hover:bg-[#774c4a]"
-                      >
-                        <MapPin className="h-[3cqw] w-[3cqw] transition-transform group-hover:-translate-y-0.5" />
-                        Get Directions
-                      </button>
+                    <div className="my-[2cqw] flex items-center gap-[2cqw] text-[#b8933f]">
+                      <span className="h-px w-[9cqw] bg-[#b8933f]/70" />
+                      <span className="text-[2.2cqw]">✦</span>
+                      <span className="h-px w-[9cqw] bg-[#b8933f]/70" />
                     </div>
-                  </motion.div>
 
-                  <motion.div
-                    initial={{ opacity: 0, y: 40 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    className="relative w-full aspect-[3/4] max-w-[450px] mx-auto bg-white p-3 shadow-[0_40px_80px_-20px_rgba(135,147,122,0.2)] border border-[#c9a19a]/50"
-                  >
-                    <div className="absolute inset-2 border-[0.5px] border-[#8e5f5c]/30 pointer-events-none z-20" />
-                    <div className="w-full h-full overflow-hidden bg-white relative">
+                    <p className="font-cinzel text-[2.9cqw] font-bold tracking-[0.2em] text-[#2f3340]">WEDNESDAY · 07 JULY 2027</p>
+                    <p className="mt-[1.2cqw] font-cinzel text-[3.3cqw] font-bold text-[#a8823a]">From 8.30 a.m to 4.00 p.m</p>
+                    <p className="font-serif text-[3.4cqw] italic text-[#5e4a47]">(Poruwa Ceremony at 10.30 a.m)</p>
+
+                    <button
+                      onClick={() =>
+                        window.open("https://www.google.com/maps/search/?api=1&query=The+Barn+House+Panadura", "_blank")
+                      }
+                      className="group relative mt-[3cqw] inline-flex items-center gap-[1.5cqw] overflow-hidden rounded-full border border-[#d9bc72] bg-[linear-gradient(135deg,#9b6a66_0%,#7d4f4c_100%)] px-[5cqw] py-[1.8cqw] text-[2.5cqw] font-bold uppercase tracking-[0.25em] text-[#fbf1e6] shadow-[0_8px_20px_rgba(125,79,76,0.35)] transition-transform hover:scale-[1.03]"
+                    >
+                      <span className="pointer-events-none absolute inset-[2px] rounded-full border border-[#e9cf8f]/50" />
+                      <MapPin className="relative h-[3cqw] w-[3cqw] transition-transform group-hover:-translate-y-0.5" />
+                      <span className="relative">Get Directions</span>
+                    </button>
+                  </div>
+                </motion.div>
+
+                {/* Map in an arched, Regency-window gold frame */}
+                <motion.div
+                  initial={{ opacity: 0, y: 40 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 1.2, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+                  className="relative mx-auto aspect-[3/4] w-full max-w-[420px] rounded-t-[999px] bg-[linear-gradient(160deg,#e9cf8f,#b8933f_45%,#e9cf8f)] p-[6px] shadow-[0_30px_60px_-20px_rgba(142,95,92,0.45)]"
+                >
+                  <div className="h-full w-full rounded-t-[999px] bg-[#fbf4ee] p-[6px]">
+                    <div className="relative h-full w-full overflow-hidden rounded-t-[999px] border border-[#b8933f]/60">
                       <iframe
+                        title="Map to The Barn House, Panadura"
                         src="https://maps.google.com/maps?q=The%20Barn%20House,%20Panadura&t=&z=16&ie=UTF8&iwloc=&output=embed"
                         width="100%"
                         height="100%"
@@ -1058,338 +952,317 @@ export default function WeddingInvitation() {
                         allowFullScreen
                         loading="lazy"
                         referrerPolicy="no-referrer-when-downgrade"
-                        className="w-full h-full grayscale-[0.8] contrast-110 sepia-[0.3] opacity-80 hover:opacity-100 hover:grayscale-0 transition-all duration-1000"
+                        className="h-full w-full sepia-[0.35] saturate-[0.8] transition-all duration-700 hover:sepia-0 hover:saturate-100"
                       />
                     </div>
-                  </motion.div>
-                </div>
+                  </div>
+                  <span className="absolute -top-3 left-1/2 -translate-x-1/2 text-2xl text-[#b8933f] drop-shadow">♛</span>
+                </motion.div>
               </div>
             </section>
 
-            <section className="relative py-32 md:py-48 bg-[#f7ece6] flex flex-col items-center overflow-hidden">
-              <div className="absolute inset-0 opacity-[0.05] bg-[url('https://www.transparenttextures.com/patterns/natural-paper.png')] pointer-events-none" />
+            {/* ============================ R.S.V.P ============================ */}
+            <section className="relative overflow-hidden bg-[linear-gradient(180deg,#f8ece4_0%,#fbf4ee_100%)] px-4 py-20 md:py-28">
+              <div className="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-[#f3d1cc]/40 blur-3xl" />
+              <div className="pointer-events-none absolute -right-24 bottom-10 h-72 w-72 rounded-full bg-[#e9cf8f]/25 blur-3xl" />
 
-              <div className="container mx-auto px-4 max-w-4xl flex flex-col items-center relative z-10 w-full">
-                <motion.h2
-                  initial={{ opacity: 0, y: -20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  className="font-cinzel text-2xl md:text-4xl text-[#5e4a47] tracking-[0.3em] mb-12 uppercase text-center"
-                >
-                  FOR OUR BIG DAY
-                </motion.h2>
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 1 }}
+                className="relative z-10 mx-auto mb-10 max-w-xl text-center"
+              >
+                <p className="font-cinzel text-[11px] font-bold tracking-[0.5em] text-[#a8823a] md:text-xs">R · S · V · P</p>
+                <h2 className="mt-3 font-couple text-5xl leading-[1.25] text-[#8e5f5c] md:text-7xl">Kindly Reply</h2>
+                <div className="mt-3 flex items-center justify-center gap-3 text-[#b8933f]">
+                  <span className="h-px w-16 bg-gradient-to-r from-transparent to-[#b8933f]" />
+                  <span className="text-sm">❦</span>
+                  <span className="h-px w-16 bg-gradient-to-l from-transparent to-[#b8933f]" />
+                </div>
+                <p className="mt-4 font-serif text-lg italic text-[#5e4a47] md:text-xl">
+                  The pleasure of your company would make our day complete.
+                </p>
+              </motion.div>
 
-                <div className="relative w-full max-w-[550px] aspect-[4/5] flex items-center justify-center pt-12 md:pt-24 mt-12 md:mt-0">
-                  <div className="absolute inset-0 z-0">
-                    <img
-                      src="/images/11.png"
-                      alt="Envelope"
-                      className="w-full h-full object-contain object-bottom drop-shadow-[0_40px_80px_rgba(0,0,0,0.3)]"
-                    />
-                  </div>
+              <motion.div
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
+                className="relative z-10 mx-auto w-full max-w-lg"
+              >
+                {/* wax-seal monogram */}
+                <div className="absolute -top-9 left-1/2 z-20 flex h-[72px] w-[72px] -translate-x-1/2 items-center justify-center rounded-full border-2 border-[#e9cf8f] bg-[radial-gradient(circle_at_35%_30%,#b77b76_0%,#8e5f5c_55%,#6e4441_100%)] shadow-[0_8px_20px_rgba(110,68,65,0.4)]">
+                  <span className="font-couple text-3xl leading-none text-[#fbf1e6]">U&amp;T</span>
+                </div>
 
-                  <motion.div
-                    initial={{ opacity: 0, y: 70, scale: 0.7 }}
-                    whileInView={{ opacity: 1, y: 0, scale: 0.85 }}
-                    transition={{ delay: 0.6, duration: 2.2, ease: "easeOut" }}
-                    viewport={{ once: true }}
-                    className="absolute -top-32 md:-top-56 left-1/2 -translate-x-1/2 w-[100%] md:w-[120%] h-64 md:h-[320px] pointer-events-none z-0"
-                  >
-                    <img
-                      src="/images/12.png"
-                      alt=""
-                      className="absolute inset-0 w-full h-full object-contain object-bottom drop-shadow-sm opacity-90"
-                    />
-                    <img
-                      src="/images/12.png"
-                      alt=""
-                      className="absolute inset-0 w-full h-full object-contain object-bottom scale-x-[-1] -rotate-12 translate-x-12 opacity-80"
-                    />
-                    <img
-                      src="/images/12.png"
-                      alt=""
-                      className="absolute inset-0 w-full h-full object-contain object-bottom rotate-[15deg] -translate-x-12 opacity-70"
-                    />
-                    <img
-                      src="/images/12.png"
-                      alt=""
-                      className="absolute inset-0 w-full h-full object-contain object-bottom scale-75 translate-y-12 opacity-60"
-                    />
-                  </motion.div>
+                <div className="rounded-[28px] bg-[linear-gradient(160deg,#e9cf8f,#b8933f_45%,#e9cf8f)] p-[1.5px] shadow-[0_30px_70px_-20px_rgba(142,95,92,0.4)]">
+                  <div className="relative rounded-[27px] bg-[#fffaf4] px-6 pb-10 pt-14 sm:px-10">
+                    <div className="pointer-events-none absolute inset-3 rounded-[20px] border border-[#b8933f]/30" />
 
-                  <motion.div
-                    initial={{ y: 150, opacity: 0 }}
-                    whileInView={{ y: 0, opacity: 1 }}
-                    transition={{ delay: 0.5, duration: 1.5, ease: [0.16, 1, 0.3, 1] }}
-                    viewport={{ once: true }}
-                    className="relative z-10 w-[94%] md:w-[88%] bg-[#fbf4ee]/95 backdrop-blur-sm shadow-[0_20px_50px_rgba(0,0,0,0.15)] border-[0.5px] border-[#b8933f]/40 flex flex-col items-center pt-4 pb-12 px-6 md:px-10"
-                  >
-                    {/* Premium inner frame */}
-                    <div className="absolute inset-3 md:inset-4 border-[0.5px] border-[#b8933f]/20 pointer-events-none" />
-
-                    <div className="w-full flex flex-col items-center mt-6 relative z-10 px-2 md:px-6">
-                      <div className="flex items-center justify-center gap-4 w-full mb-8">
-                        <div className="h-[0.5px] w-full bg-[#b8933f]/40" />
-                        <h3 className="font-alex text-5xl md:text-7xl text-[#8e5f5c] whitespace-nowrap leading-normal py-2 px-3 [text-shadow:0_2px_6px_rgba(142,95,92,0.15)]">
-                          R.S.V.P
-                        </h3>
-                        <div className="h-[0.5px] w-full bg-[#b8933f]/40" />
+                    <form className="relative space-y-7" onSubmit={handleRsvpSubmit}>
+                      <div>
+                        <label htmlFor="rsvp-name" className="mb-2 block font-cinzel text-[11px] font-bold tracking-[0.3em] text-[#a8823a]">NAME(S)</label>
+                        <input
+                          id="rsvp-name"
+                          type="text"
+                          placeholder="Your name"
+                          value={rsvpForm.name}
+                          onChange={(e) => {
+                            setRsvpStatus("idle");
+                            setRsvpForm((prev) => ({ ...prev, name: e.target.value }));
+                          }}
+                          className="w-full rounded-xl border border-[#e3cfc4] bg-white/80 px-4 py-3 font-serif text-xl italic text-[#5e3c3a] placeholder:text-[#c9a19a] transition focus:border-[#b8933f] focus:outline-none focus:ring-2 focus:ring-[#e9cf8f]/50"
+                          required
+                        />
                       </div>
 
-                      <form className="w-full space-y-8 text-left max-w-sm mt-4" onSubmit={handleRsvpSubmit}>
-                        <div className="relative group">
-                          <label className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] absolute -top-4 left-0 transition-colors group-focus-within:text-[#b8933f]">Name(s)</label>
-                          <input
-                            type="text"
-                            placeholder="M.................................................."
-                            value={rsvpForm.name}
-                            onChange={(e) => {
-                              setRsvpStatus("idle");
-                              setRsvpForm((prev) => ({ ...prev, name: e.target.value }));
-                            }}
-                            className="w-full bg-transparent border-b-[0.5px] border-slate-300 px-0 py-2 text-[#5e4a47] placeholder:text-slate-300 focus:outline-none focus:border-[#b8933f] transition-all font-serif text-lg md:text-xl italic"
-                            required
-                          />
-                        </div>
+                      <div>
+                        <label htmlFor="rsvp-place" className="mb-2 block font-cinzel text-[11px] font-bold tracking-[0.3em] text-[#a8823a]">AREA / CITY</label>
+                        <input
+                          id="rsvp-place"
+                          type="text"
+                          placeholder="Where are you coming from?"
+                          value={rsvpForm.place}
+                          onChange={(e) => {
+                            setRsvpStatus("idle");
+                            setRsvpForm((prev) => ({ ...prev, place: e.target.value }));
+                          }}
+                          className="w-full rounded-xl border border-[#e3cfc4] bg-white/80 px-4 py-3 font-serif text-xl italic text-[#5e3c3a] placeholder:text-[#c9a19a] transition focus:border-[#b8933f] focus:outline-none focus:ring-2 focus:ring-[#e9cf8f]/50"
+                          required
+                        />
+                      </div>
 
-                        <div className="relative group pt-4">
-                          <label className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] absolute top-0 left-0 transition-colors group-focus-within:text-[#b8933f]">Area / City</label>
-                          <input
-                            type="text"
-                            placeholder="Where are you coming from?"
-                            value={rsvpForm.place}
-                            onChange={(e) => {
-                              setRsvpStatus("idle");
-                              setRsvpForm((prev) => ({ ...prev, place: e.target.value }));
-                            }}
-                            className="w-full bg-transparent border-b-[0.5px] border-slate-300 px-0 py-2 text-[#5e4a47] placeholder:text-slate-300 focus:outline-none focus:border-[#b8933f] transition-all font-serif text-lg md:text-xl italic mt-4"
-                            required
-                          />
-                        </div>
-
-                        <div className="space-y-5 pt-6">
-                          <label className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em]">
-                            Will you attend?
-                          </label>
-
-                          <div className="flex flex-col gap-3 font-serif italic text-lg md:text-xl text-slate-700">
-                            <label className="flex items-center gap-4 cursor-pointer group">
-                              <div className={`w-5 h-5 rounded-none border-[0.5px] flex items-center justify-center transition-colors ${rsvpForm.attending === "yes" ? "border-[#b8933f] bg-[#b8933f]/10" : "border-slate-300 bg-transparent group-hover:border-[#b8933f]/50"}`}>
-                                {rsvpForm.attending === "yes" && <div className="w-3 h-3 bg-[#b8933f]" />}
-                              </div>
-                              <input type="radio" className="hidden" checked={rsvpForm.attending === "yes"} onChange={() => { setRsvpStatus("idle"); setRsvpForm((prev) => ({ ...prev, attending: "yes" })); }} />
-                              <span>Delightfully accepts</span>
-                            </label>
-
-                            <label className="flex items-center gap-4 cursor-pointer group">
-                              <div className={`w-5 h-5 rounded-none border-[0.5px] flex items-center justify-center transition-colors ${rsvpForm.attending === "no" ? "border-[#b8933f] bg-[#b8933f]/10" : "border-slate-300 bg-transparent group-hover:border-[#b8933f]/50"}`}>
-                                {rsvpForm.attending === "no" && <div className="w-3 h-3 bg-[#b8933f]" />}
-                              </div>
-                              <input type="radio" className="hidden" checked={rsvpForm.attending === "no"} onChange={() => { setRsvpStatus("idle"); setRsvpForm((prev) => ({ ...prev, attending: "no" })); }} />
-                              <span>Regretfully declines</span>
-                            </label>
-                          </div>
-                        </div>
-
-                        {rsvpForm.attending === "yes" && (
-                          <div className="pt-4 animate-in fade-in slide-in-from-top-2 duration-500 relative group">
-                            <label className="text-[10px] font-bold text-slate-400 uppercase tracking-[0.2em] absolute -top-4 left-0 transition-colors group-focus-within:text-[#b8933f]">
-                              Number of Guests
-                            </label>
-                            <div className="relative">
-                              <select
-                                value={rsvpForm.guests}
-                                onChange={(e) => {
+                      <fieldset>
+                        <legend className="mb-3 block font-cinzel text-[11px] font-bold tracking-[0.3em] text-[#a8823a]">WILL YOU ATTEND?</legend>
+                        <div className="grid grid-cols-2 gap-3">
+                          {[
+                            { value: "yes", label: "Joyfully Accepts", icon: "♥" },
+                            { value: "no", label: "Regretfully Declines", icon: "✉" },
+                          ].map((opt) => {
+                            const active = rsvpForm.attending === opt.value;
+                            return (
+                              <button
+                                key={opt.value}
+                                type="button"
+                                aria-pressed={active}
+                                onClick={() => {
                                   setRsvpStatus("idle");
-                                  setRsvpForm((prev) => ({ ...prev, guests: e.target.value }));
+                                  setRsvpForm((prev) => ({ ...prev, attending: opt.value }));
                                 }}
-                                className="w-full bg-transparent border-b-[0.5px] border-slate-300 px-0 py-2 text-[#5e4a47] focus:outline-none focus:border-[#b8933f] transition-all font-serif text-lg md:text-xl italic appearance-none cursor-pointer"
+                                className={`flex flex-col items-center gap-1 rounded-2xl border px-3 py-4 font-serif text-lg italic leading-tight transition ${active
+                                  ? "border-[#b8933f] bg-[linear-gradient(135deg,#9b6a66,#7d4f4c)] text-[#fbf1e6] shadow-[0_8px_20px_rgba(125,79,76,0.3)]"
+                                  : "border-[#e3cfc4] bg-white/70 text-[#7a5a57] hover:border-[#b8933f]"
+                                  }`}
                               >
-                                {[1, 2, 3, 4, 5, 6].map((num) => (
-                                  <option key={num} value={num.toString()}>
-                                    {num} {num === 1 ? "Guest" : "Guests"}
-                                  </option>
-                                ))}
-                              </select>
-                              <div className="absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none text-[#b8933f]">
-                                <ChevronDown size={16} />
-                              </div>
+                                <span className={`text-base not-italic ${active ? "text-[#f6e3b4]" : "text-[#c9a19a]"}`}>{opt.icon}</span>
+                                {opt.label}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </fieldset>
+
+                      {rsvpForm.attending === "yes" && (
+                        <div>
+                          <p className="mb-3 font-cinzel text-[11px] font-bold tracking-[0.3em] text-[#a8823a]">NUMBER OF GUESTS</p>
+                          <div className="flex items-center justify-center gap-6">
+                            <button
+                              type="button"
+                              aria-label="Fewer guests"
+                              disabled={rsvpForm.guests === "1"}
+                              onClick={() => {
+                                setRsvpStatus("idle");
+                                setRsvpForm((prev) => ({ ...prev, guests: String(Math.max(1, Number(prev.guests) - 1)) }));
+                              }}
+                              className="flex h-11 w-11 items-center justify-center rounded-full border border-[#b8933f] text-2xl text-[#8e5f5c] transition hover:bg-[#f6ecd3] disabled:opacity-30"
+                            >
+                              −
+                            </button>
+                            <div className="min-w-[6rem] text-center">
+                              <span className="font-serif text-5xl leading-none text-[#8e5f5c]">{rsvpForm.guests}</span>
+                              <p className="font-serif text-sm italic text-[#7a5a57]">{rsvpForm.guests === "1" ? "guest" : "guests"}</p>
                             </div>
+                            <button
+                              type="button"
+                              aria-label="More guests"
+                              disabled={rsvpForm.guests === "6"}
+                              onClick={() => {
+                                setRsvpStatus("idle");
+                                setRsvpForm((prev) => ({ ...prev, guests: String(Math.min(6, Number(prev.guests) + 1)) }));
+                              }}
+                              className="flex h-11 w-11 items-center justify-center rounded-full border border-[#b8933f] text-2xl text-[#8e5f5c] transition hover:bg-[#f6ecd3] disabled:opacity-30"
+                            >
+                              +
+                            </button>
                           </div>
-                        )}
-
-                        {(rsvpStatus === "success" || rsvpStatus === "error") && (
-                          <p
-                            className={`text-[10px] text-center font-semibold tracking-widest uppercase mt-4 ${rsvpStatus === "success" ? "text-[#8e5f5c]" : "text-red-500"
-                              }`}
-                          >
-                            {rsvpStatus === "success"
-                              ? "Thank you! RSVP sent successfully."
-                              : "Something went wrong. Please try again."}
-                          </p>
-                        )}
-
-                        <div className="pt-8">
-                          <button
-                            type="submit"
-                            disabled={rsvpStatus === "sending"}
-                            className="w-full border-[0.5px] border-[#b8933f] bg-transparent text-[#b8933f] hover:bg-[#b8933f] hover:text-white py-4 rounded-sm font-montserrat text-[10px] md:text-[11px] tracking-[0.3em] font-medium transition-all shadow-[0_4px_10px_rgba(0,0,0,0.03)] uppercase disabled:opacity-50"
-                          >
-                            {rsvpStatus === "sending" ? "SENDING..." : "CONFIRM ATTENDANCE"}
-                          </button>
                         </div>
-                      </form>
-                    </div>
-                  </motion.div>
-                </div>
+                      )}
 
-              </div>
-            </section>
+                      {(rsvpStatus === "success" || rsvpStatus === "error") && (
+                        <p
+                          role="status"
+                          className={`rounded-xl px-4 py-3 text-center font-serif text-lg italic ${rsvpStatus === "success" ? "bg-[#f3e6d0] text-[#6e4a47]" : "bg-red-50 text-red-600"}`}
+                        >
+                          {rsvpStatus === "success"
+                            ? "Thank you! Your reply has been received with gratitude."
+                            : "Something went wrong. Please try again."}
+                        </p>
+                      )}
 
-            <div className="relative bg-[#c9a19a]/10">
-              <div className="absolute inset-0 opacity-[0.03] bg-[url('https://www.transparenttextures.com/patterns/natural-paper.png')] pointer-events-none" />
-
-              <section className="relative py-24 md:py-36 flex flex-col items-center overflow-hidden">
-                <div className="container mx-auto px-4 max-w-4xl text-center relative z-10 w-full">
-                  <motion.div
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    whileInView={{ opacity: 1, scale: 1 }}
-                    viewport={{ once: true }}
-                    className="flex flex-col items-center"
-                  >
-                    <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-[#8e5f5c]/10 mb-8 mt-4 shadow-sm border border-[#8e5f5c]/20">
-                      <Sparkles className="w-8 h-8 text-[#8e5f5c]" />
-                    </div>
-
-                    <h2 className="font-script text-[4.5rem] sm:text-[5rem] md:text-[7rem] text-[#8e5f5c] mb-6 drop-shadow-sm leading-none">
-                      Best Wishes
-                    </h2>
-                    <div className="h-px w-24 bg-[#c9a19a] mb-8" />
-
-                    <p className="text-[#8e5f5c] text-sm md:text-lg leading-relaxed max-w-xl mx-auto mb-16 font-serif tracking-[0.1em] px-4 uppercase font-bold">
-                      Your presence at our wedding is the greatest gift of all. However, if you
-                      wish to honor us with a message, we would be delighted to read it!
-                    </p>
-
-                    <div className="w-full max-w-2xl mx-auto bg-white p-8 md:p-14 shadow-[0_30px_70px_-15px_rgba(142,95,92,0.1)] border border-[#c9a19a]/50 relative group card-marble">
-                      <div className="absolute inset-0 gold-foil-edge opacity-20 pointer-events-none" />
-                      <div className="absolute inset-2 border-[0.5px] border-[#8e5f5c]/20 pointer-events-none transition-colors duration-700" />
-
-                      <form className="space-y-12 text-left relative z-10" onSubmit={handleWishSubmit}>
-                        <div className="space-y-4">
-                          <label className="text-[10px] uppercase tracking-[0.4em] font-bold text-[#8e5f5c]/40">
-                            From
-                          </label>
-                          <input
-                            type="text"
-                            placeholder="YOUR NAME"
-                            value={wishForm.name}
-                            onChange={(e) => {
-                              setWishStatus("idle");
-                              setWishForm((prev) => ({ ...prev, name: e.target.value }));
-                            }}
-                            className="w-full bg-transparent border-b border-[#c9a19a]/40 px-0 py-4 text-[#8e5f5c] placeholder:text-[#c9a19a]/30 focus:outline-none focus:border-[#8e5f5c] transition-all font-cinzel text-lg tracking-widest"
-                            required
-                          />
-                        </div>
-                        <div className="space-y-4">
-                          <label className="text-[10px] uppercase tracking-[0.4em] font-bold text-[#8e5f5c]/40">
-                            Message
-                          </label>
-                          <textarea
-                            rows={4}
-                            placeholder="WISHES..."
-                            value={wishForm.message}
-                            onChange={(e) => {
-                              setWishStatus("idle");
-                              setWishForm((prev) => ({ ...prev, message: e.target.value }));
-                            }}
-                            className="w-full bg-transparent border-b border-[#c9a19a]/40 px-0 py-4 text-[#8e5f5c] placeholder:text-[#c9a19a]/30 focus:outline-none focus:border-[#8e5f5c] transition-all font-cinzel text-lg tracking-widest resize-none"
-                            required
-                          />
-                        </div>
-                        {(wishStatus === "success" || wishStatus === "error") && (
-                          <p
-                            className={`text-[10px] text-center font-semibold ${wishStatus === "success" ? "text-[#8e5f5c]" : "text-red-500"
-                              }`}
-                          >
-                            {wishStatus === "success"
-                              ? "Wish sent successfully."
-                              : "Something went wrong. Please try again."}
-                          </p>
-                        )}
-                        <div className="pt-6 flex justify-center">
-                          <button
-                            type="submit"
-                            disabled={wishStatus === "sending"}
-                            className="bg-[#8e5f5c] text-white px-12 py-5 font-bold uppercase tracking-[0.4em] text-[10px] hover:bg-[#774c4a] transition-all duration-300 shadow-md disabled:opacity-70"
-                          >
-                            {wishStatus === "sending" ? "Sending..." : "Send Wishes"}
-                          </button>
-                        </div>
-                      </form>
-                    </div>
-                  </motion.div>
-                </div>
-              </section>
-
-              <footer className="relative py-24 md:py-32 bg-marble-emerald w-full flex flex-col items-center overflow-hidden z-20">
-                {/* Subtle vignette over the deep green */}
-                <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,rgba(0,0,0,0.15)_100%)] pointer-events-none z-0"></div>
-
-                {/* Elegant border details */}
-                <div className="absolute top-0 left-0 w-full h-[0.5px] bg-gradient-to-r from-transparent via-[#b8933f]/50 to-transparent"></div>
-                <div className="absolute inset-4 md:inset-6 border-[0.5px] border-[#b8933f]/20 pointer-events-none z-10 hidden md:block rounded-sm shadow-[inset_0_0_15px_rgba(184,147,63,0.05)]"></div>
-
-                <div className="w-full max-w-4xl px-6 flex flex-col items-center text-center relative z-20">
-                  <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 1.2 }}
-                    className="flex flex-col items-center"
-                  >
-                    <div className="flex items-center gap-4 mb-8">
-                      <div className="h-[0.5px] w-12 md:w-16 bg-[#e9cf8f]/70" />
-                      <div className="w-1.5 h-1.5 rotate-45 border-[0.5px] border-[#e9cf8f]" />
-                      <div className="h-[0.5px] w-12 md:w-16 bg-[#e9cf8f]/70" />
-                    </div>
-
-                    <p className="font-montserrat text-[9px] md:text-[11px] tracking-[0.5em] text-[#fbf1e6] uppercase font-semibold mb-4">
-                      With heartfelt gratitude
-                    </p>
-
-                    <div className="flex flex-col md:flex-row items-center justify-center gap-3 md:gap-6 mt-4">
-                      <h2 className="font-alex text-5xl md:text-7xl text-[#f6e3b4] py-2 [text-shadow:0_2px_10px_rgba(0,0,0,0.35)] leading-none">
-                        Udani
-                      </h2>
-                      <span className="font-serif text-3xl md:text-5xl text-[#f3d1cc] italic drop-shadow-md pb-2">&</span>
-                      <h2 className="font-alex text-5xl md:text-7xl text-[#f6e3b4] py-2 [text-shadow:0_2px_10px_rgba(0,0,0,0.35)] leading-none">
-                        Thenuka
-                      </h2>
-                    </div>
-                  </motion.div>
-
-                  <div className="mt-20 pt-8 border-t-[0.5px] border-[#e9cf8f]/50 w-full max-w-xs md:max-w-md flex flex-col items-center gap-4">
-                    <p className="text-[8px] md:text-[10px] uppercase tracking-[0.4em] md:tracking-[0.6em] text-[#fbf1e6]/90 font-bold leading-relaxed flex flex-col md:flex-row items-center gap-2 md:gap-4">
-                      <span>© 2027 Udani & Thenuka</span>
-                      <span className="hidden md:inline text-[#e9cf8f]">|</span>
-                      <span>All Rights Reserved</span>
-                    </p>
-                    <a
-                      href="https://wa.me/94707819074"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-[9px] tracking-[0.3em] text-[#e9cf8f] hover:text-[#fbf1e6] transition-all uppercase font-medium flex items-center gap-2"
-                    >
-                      <span>Designed by invitemint</span>
-                      <span className="w-1 h-1 rounded-full bg-[#e9cf8f]" />
-                      <span>Contact us</span>
-                    </a>
+                      <button
+                        type="submit"
+                        disabled={rsvpStatus === "sending"}
+                        className="relative w-full overflow-hidden rounded-full border border-[#d9bc72] bg-[linear-gradient(135deg,#9b6a66_0%,#7d4f4c_100%)] py-4 font-cinzel text-xs font-bold tracking-[0.3em] text-[#fbf1e6] shadow-[0_10px_24px_rgba(125,79,76,0.35)] transition hover:brightness-110 disabled:opacity-70"
+                      >
+                        <span className="pointer-events-none absolute inset-[3px] rounded-full border border-[#e9cf8f]/50" />
+                        <span className="relative">{rsvpStatus === "sending" ? "SENDING…" : "SEND MY REPLY"}</span>
+                      </button>
+                    </form>
                   </div>
                 </div>
-              </footer>
-            </div>
+              </motion.div>
+            </section>
+
+            {/* ============================ WISHES ============================ */}
+            <section className="relative overflow-hidden bg-[linear-gradient(180deg,#fbf4ee_0%,#f3e2da_100%)] px-4 py-20 md:py-28">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 1 }}
+                className="relative z-10 mx-auto mb-10 max-w-xl text-center"
+              >
+                <p className="font-cinzel text-[11px] font-bold tracking-[0.5em] text-[#a8823a] md:text-xs">A NOTE FOR THE COUPLE</p>
+                <h2 className="mt-3 font-couple text-5xl leading-[1.25] text-[#8e5f5c] md:text-7xl">Words of Love</h2>
+                <div className="mt-3 flex items-center justify-center gap-3 text-[#b8933f]">
+                  <span className="h-px w-16 bg-gradient-to-r from-transparent to-[#b8933f]" />
+                  <span className="text-sm">❦</span>
+                  <span className="h-px w-16 bg-gradient-to-l from-transparent to-[#b8933f]" />
+                </div>
+                <p className="mt-4 font-serif text-lg italic leading-relaxed text-[#5e4a47] md:text-xl">
+                  Your presence is the greatest gift of all. Should you wish to leave us a few words, we shall treasure them always.
+                </p>
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, y: 40, rotate: -1 }}
+                whileInView={{ opacity: 1, y: 0, rotate: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
+                className="relative z-10 mx-auto w-full max-w-xl"
+              >
+                {/* letter paper */}
+                <div className="relative rounded-[6px] border border-[#e3cfc4] bg-[#fffaf4] px-6 py-10 shadow-[0_30px_60px_-20px_rgba(142,95,92,0.35)] sm:px-12">
+                  <div className="pointer-events-none absolute inset-2 rounded-[4px] border border-double border-[#b8933f]/50 [border-width:3px]" />
+                  <span className="pointer-events-none absolute left-4 top-3 text-xl text-[#c9a19a]">❧</span>
+                  <span className="pointer-events-none absolute bottom-3 right-4 rotate-180 text-xl text-[#c9a19a]">❧</span>
+
+                  <form className="relative space-y-6" onSubmit={handleWishSubmit}>
+                    <p className="font-couple text-3xl text-[#8e5f5c]">Dearest Udara &amp; Tharindu,</p>
+
+                    <textarea
+                      rows={5}
+                      aria-label="Your message"
+                      placeholder="Write your wishes here…"
+                      value={wishForm.message}
+                      onChange={(e) => {
+                        setWishStatus("idle");
+                        setWishForm((prev) => ({ ...prev, message: e.target.value }));
+                      }}
+                      className="w-full resize-none bg-[repeating-linear-gradient(transparent,transparent_35px,rgba(201,161,154,0.45)_35px,rgba(201,161,154,0.45)_36px)] bg-transparent px-1 font-serif text-xl italic leading-[36px] text-[#5e3c3a] placeholder:text-[#c9a19a] focus:outline-none"
+                      required
+                    />
+
+                    <div className="flex flex-col items-end">
+                      <span className="font-serif text-lg italic text-[#7a5a57]">With love,</span>
+                      <input
+                        type="text"
+                        aria-label="Your name"
+                        placeholder="Your name"
+                        value={wishForm.name}
+                        onChange={(e) => {
+                          setWishStatus("idle");
+                          setWishForm((prev) => ({ ...prev, name: e.target.value }));
+                        }}
+                        className="mt-1 w-full max-w-[16rem] border-b border-[#c9a19a] bg-transparent px-1 py-1 text-right font-couple text-3xl text-[#8e5f5c] placeholder:font-serif placeholder:text-lg placeholder:italic placeholder:text-[#c9a19a] focus:border-[#b8933f] focus:outline-none"
+                        required
+                      />
+                    </div>
+
+                    {(wishStatus === "success" || wishStatus === "error") && (
+                      <p
+                        role="status"
+                        className={`rounded-xl px-4 py-3 text-center font-serif text-lg italic ${wishStatus === "success" ? "bg-[#f3e6d0] text-[#6e4a47]" : "bg-red-50 text-red-600"}`}
+                      >
+                        {wishStatus === "success" ? "Your wishes have been sealed and sent. Thank you!" : "Something went wrong. Please try again."}
+                      </p>
+                    )}
+
+                    <div className="flex justify-center pt-2">
+                      <button
+                        type="submit"
+                        disabled={wishStatus === "sending"}
+                        className="relative overflow-hidden rounded-full border border-[#d9bc72] bg-[linear-gradient(135deg,#9b6a66_0%,#7d4f4c_100%)] px-10 py-4 font-cinzel text-xs font-bold tracking-[0.3em] text-[#fbf1e6] shadow-[0_10px_24px_rgba(125,79,76,0.35)] transition hover:brightness-110 disabled:opacity-70"
+                      >
+                        <span className="pointer-events-none absolute inset-[3px] rounded-full border border-[#e9cf8f]/50" />
+                        <span className="relative">{wishStatus === "sending" ? "SENDING…" : "SEAL & SEND"}</span>
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </motion.div>
+            </section>
+
+            {/* ============================ FOOTER ============================ */}
+            <footer className="relative overflow-hidden bg-[radial-gradient(ellipse_at_50%_0%,#4a5d83_0%,#2f3b55_55%,#232c40_100%)] px-6 pb-10 pt-20 text-center md:pt-24">
+              <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#e9cf8f] to-transparent" />
+              <div className="pointer-events-none absolute inset-4 rounded-[18px] border border-[#e9cf8f]/25 md:inset-6" />
+
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 1.2 }}
+                className="relative z-10 mx-auto flex max-w-2xl flex-col items-center"
+              >
+                <img src={logoImage} alt="Udara & Tharindu monogram" loading="lazy" className="h-28 w-auto drop-shadow-[0_6px_14px_rgba(0,0,0,0.35)] md:h-32" />
+
+                <p className="mt-6 font-cinzel text-[11px] font-bold tracking-[0.5em] text-[#e9cf8f] md:text-xs">WITH HEARTFELT GRATITUDE</p>
+
+                <h2 className="mt-3 font-couple text-5xl leading-[1.3] text-[#f6e3b4] [text-shadow:0_2px_12px_rgba(0,0,0,0.35)] md:text-7xl">
+                  Udara <span className="text-4xl text-[#f3d1cc] md:text-5xl">&amp;</span> Tharindu
+                </h2>
+
+                <div className="mt-4 flex items-center gap-3 text-[#e9cf8f]">
+                  <span className="h-px w-14 bg-gradient-to-r from-transparent to-[#e9cf8f]" />
+                  <span className="text-sm">✦</span>
+                  <span className="h-px w-14 bg-gradient-to-l from-transparent to-[#e9cf8f]" />
+                </div>
+
+                <p className="mt-4 font-serif text-lg italic text-[#f3ece0]">
+                  Wednesday, 07 July 2027 · The Barn House, Panadura
+                </p>
+                <p className="mt-2 font-serif text-base italic text-[#cfd6e6]">
+                  “Two hearts, one story — and you are a part of it.”
+                </p>
+              </motion.div>
+
+              <div className="relative z-10 mx-auto mt-14 flex max-w-md flex-col items-center gap-3 border-t border-[#e9cf8f]/30 pt-6">
+                <p className="font-cinzel text-[10px] tracking-[0.35em] text-[#f3ece0]/90">© 2027 UDARA &amp; THARINDU · ALL RIGHTS RESERVED</p>
+                <a
+                  href="https://wa.me/94707819074"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 font-cinzel text-[10px] tracking-[0.3em] text-[#e9cf8f] transition hover:text-white"
+                >
+                  <span>DESIGNED BY INVITEMINT</span>
+                  <span className="h-1 w-1 rounded-full bg-[#e9cf8f]" />
+                  <span>CONTACT US</span>
+                </a>
+              </div>
+            </footer>
           </motion.div>
         )}
       </AnimatePresence>
