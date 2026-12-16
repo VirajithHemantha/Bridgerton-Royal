@@ -11,12 +11,14 @@ import { readGuestFromLocation } from "./guest";
  * Accents: Green/Brown
  */
 
-const gateBackground = "/gate_archway.jpg";
-const logoImage = "/WhatsApp_Image_2026-11-09_at_06.44.05-removebg-preview.png";
-const heroBackground = "/hero_garden.jpg";
-const countdownFrame = "/countdown_frame.jpg";
-const invitationCard = "/card_rococo.jpg";
-const venueScroll = "/venue_scroll.webp";
+const gateBackground = "/opt/gate.webp";
+const logoImage = "/opt/logo.webp";
+const heroBackground = "/opt/hero.webp";
+const countdownFrame = "/opt/countdown.webp";
+const invitationCard = "/opt/card.webp";
+const venueScroll = "/opt/venue.webp";
+const introVideo = "/opt/intro.mp4";
+const introPoster = "/opt/intro_poster.webp";
 const backgroundMusic = "/ama_anjana_flute.mp3";
 /** Apps Script web app (code.gs) that saves RSVPs + wishes to the Google Sheet. */
 const googleScriptUrl =
@@ -220,12 +222,27 @@ function CountdownTimer() {
 }
 
 /** Preload critical assets */
-const criticalAssets = [heroBackground];
+/** Warmed in the background while the guest is on the View Invitation page. */
+const criticalAssets = [heroBackground, introPoster, invitationCard, countdownFrame, venueScroll];
 function preloadAssets() {
   criticalAssets.forEach((src) => {
     const img = new Image();
+    img.decoding = "async";
     img.src = src;
   });
+  // Start downloading the intro video so it plays instantly after "View Invitation"
+  if (!document.querySelector('link[data-intro-prefetch]')) {
+    const link = document.createElement("link");
+    link.rel = "preload";
+    link.as = "video";
+    link.href = introVideo;
+    link.setAttribute("data-intro-prefetch", "");
+    document.head.appendChild(link);
+    const v = document.createElement("video");
+    v.preload = "auto";
+    v.muted = true;
+    v.src = introVideo;
+  }
 }
 
 function AccommodationModal({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
@@ -521,10 +538,10 @@ export default function WeddingInvitation() {
   }, [unlockAudioFromGesture]);
 
   useEffect(() => {
-    if (isOpened) {
-      preloadAssets();
-    }
-  }, [isOpened]);
+    // Let the gate artwork + logo load first, then warm the video and section images in the background.
+    const t = window.setTimeout(preloadAssets, 600);
+    return () => window.clearTimeout(t);
+  }, []);
 
   const submitToGoogleSheet = async (payload: Record<string, string>) => {
     // Who the personal link was made for (e.g. "Mr. & Mrs. Perera"), saved alongside the response.
@@ -647,6 +664,8 @@ export default function WeddingInvitation() {
               >
                 <img
                   src={gateBackground}
+                  fetchPriority="high"
+                  decoding="async"
                   alt=""
                   className="absolute inset-0 h-full w-full object-cover"
                 />
@@ -700,13 +719,15 @@ export default function WeddingInvitation() {
               autoPlay
               muted
               playsInline
+              preload="auto"
+              poster={introPoster}
               onEnded={() => {
                 setIsOpened(true);
                 void unlockAudioFromGesture();
               }}
               className="absolute inset-0 w-full h-full object-cover"
             >
-              <source src="/Warming_colored_video_quality_96e8c17f.mp4" type="video/mp4" />
+              <source src={introVideo} type="video/mp4" />
             </video>
 
             <div className="absolute inset-0 z-10 bg-black/5" />
@@ -762,7 +783,7 @@ export default function WeddingInvitation() {
 
             <section className="relative z-10 flex h-[100dvh] min-h-[560px] w-full items-center justify-center overflow-hidden bg-[#eef0f4]">
               {/* Artwork fills the whole hero */}
-              <img src={heroBackground} alt="" className="absolute inset-0 h-full w-full object-cover object-center" />
+              <img src={heroBackground} alt="" decoding="async" className="absolute inset-0 h-full w-full object-cover object-center" />
 
               {/* Text box sized like the artwork at screen height, so text lines up with the parchment arch */}
               <div
