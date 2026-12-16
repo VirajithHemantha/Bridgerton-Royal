@@ -19,7 +19,7 @@ const invitationCard = "/opt/card.webp";
 const venueScroll = "/opt/venue.webp";
 const introVideo = "/opt/intro.mp4";
 const introPoster = "/opt/intro_poster.webp";
-const backgroundMusic = "/opt/music.m4a";
+const backgroundMusic = "/opt/canon_in_d_strings.m4a";
 /** Apps Script web app (code.gs) that saves RSVPs + wishes to the Google Sheet. */
 const googleScriptUrl =
   "https://script.google.com/macros/s/AKfycby8mSpWpQUG6EuRFFH4ifVJ-TayvjxDDEPeaMTS9HUEthcALIgisBy_YJ9kbWWqpbsh/exec";
